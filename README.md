@@ -57,33 +57,6 @@ An AI-powered platform that transforms uploaded documents into a searchable know
 
 ---
 
-## Architecture
-
-```mermaid
-flowchart TD
-    A[User] --> B[React Frontend]
-    B --> C[FastAPI Backend]
-
-    C --> D[Authentication & API Layer]
-    D --> E[Document Processing]
-    D --> F[Collection Management]
-    D --> G[Chat API]
-
-    E --> H[Text Extraction & OCR]
-    H --> I[Chunking]
-    I --> J[Gemini Embeddings]
-    J --> K[(Qdrant Vector Database)]
-    E --> L[(PostgreSQL)]
-
-    G --> M[LangGraph RAG Workflow]
-    M --> N[Semantic Retrieval]
-    N --> K
-    N --> O[Retrieved Context]
-    O --> P[Gemini Flash-Lite]
-    P --> Q[Streamed Answer & Citations]
-    Q --> B
-```
-
 ### RAG Pipeline
 
 1. **Document Upload:** Upload supported documents through the application.
