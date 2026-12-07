@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: knowledge-desk
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    disk:
+      name: document-uploads
+      mountPath: /app/data/uploads
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: GEMINI_CHAT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSION
+        value: "3072"
+      - key: QDRANT_COLLECTION
+        value: documents
+      - key: DATABASE_URL
+        fromDatabase:
+          name: knowledge-desk-db
+          property: connectionString
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+
+databases:
+  - name: knowledge-desk-db
+    plan: 0.1c-256mb
+    databaseName: knowledge_desk
+    user: knowledge_desk
