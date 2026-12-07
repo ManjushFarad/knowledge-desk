@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_USER: str = "rag_user"
-    POSTGRES_PASSWORD: str = "change-me"
+    POSTGRES_PASSWORD: str = ""
     POSTGRES_DB: str = "rag_app"
     QDRANT_URL: str = "http://localhost:6333"
     QDRANT_API_KEY: str | None = None

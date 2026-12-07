@@ -3,7 +3,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-rag_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env file}
       POSTGRES_DB: ${POSTGRES_DB:-rag_app}
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -39,7 +39,7 @@ services:
 
   frontend:
     build:
-      context: .
+      context: ./frontend
       dockerfile: Dockerfile.frontend
     environment:
       VITE_API_PROXY_TARGET: http://api:8000
