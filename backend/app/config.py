@@ -44,12 +44,24 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> str:
-        from sqlalchemy.engine import URL
+        from sqlalchemy.engine import URL, make_url
 
         if self.DATABASE_URL:
-            if self.DATABASE_URL.startswith("postgresql://"):
-                return self.DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://", 1)
-            return self.DATABASE_URL
+            database_url = make_url(self.DATABASE_URL)
+            if database_url.drivername == "postgresql":
+                database_url = database_url.set(drivername="postgresql+asyncpg")
+
+            if database_url.drivername == "postgresql+asyncpg":
+                query = dict(database_url.query)
+                # Neon uses libpq option names; asyncpg expects `ssl` and does not
+                # accept `channel_binding` as a connection option.
+                sslmode = query.pop("sslmode", None)
+                query.pop("channel_binding", None)
+                if sslmode and "ssl" not in query:
+                    query["ssl"] = sslmode
+                database_url = database_url.set(query=query)
+
+            return database_url.render_as_string(hide_password=False)
         return URL.create(
             "postgresql+asyncpg",
             username=self.POSTGRES_USER,
