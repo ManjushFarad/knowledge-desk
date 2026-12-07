@@ -2,14 +2,10 @@ services:
   - type: web
     name: knowledge-desk
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./Dockerfile.render
     dockerContext: .
     healthCheckPath: /api/health
-    disk:
-      name: document-uploads
-      mountPath: /app/data/uploads
-      sizeGB: 1
     envVars:
       - key: APP_ENV
         value: production
@@ -38,6 +34,6 @@ services:
 
 databases:
   - name: knowledge-desk-db
-    plan: 0.1c-256mb
+    plan: free
     databaseName: knowledge_desk
     user: knowledge_desk
