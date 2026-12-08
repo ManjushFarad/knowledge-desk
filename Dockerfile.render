@@ -3,6 +3,7 @@ WORKDIR /frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/index.html frontend/vite.config.js ./
+COPY frontend/images ./images
 COPY frontend/src ./src
 RUN npm run build
 
